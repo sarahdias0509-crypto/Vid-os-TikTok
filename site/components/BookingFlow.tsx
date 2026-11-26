@@ -9,7 +9,7 @@ type Svc = {
 };
 type Slot = { start: string; services: Svc[] };
 
-const catLabel: Record<string, string> = { extensions: "Extensions", lissages: "Lissages", soins: "Soins" };
+const catLabel: Record<string, string> = { lissages: "Lissages", soins: "Soins botox", extensions: "Extensions", couleurs: "Couleurs", brushing: "Brushing" };
 const chf = (n: number) => `${n} CHF`;
 const dur = (m: number) => (m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60}` : ""}`);
 

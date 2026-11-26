@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { booking, business, categoryLabels, services, type ServiceCategory } from "@/lib/config.ts";
+import { booking, business, categoryLabels, services, trainings, type ServiceCategory } from "@/lib/config.ts";
 import { formatChf, formatDuration } from "@/lib/format.ts";
 
 export default function Home() {
@@ -12,7 +12,7 @@ export default function Home() {
             <p className="eyebrow">À domicile · {business.city}</p>
             <h1>Des cheveux de rêve,<br />sans bouger de chez toi.</h1>
             <p className="lead">
-              Extensions Weft et bandes adhésives, lissages et soins botox capillaires.
+              Lissages, soins botox, extensions Weft et Tape-ins, couleurs unies et brushing.
               Je viens chez toi avec tout le matériel, tu n&apos;as plus qu&apos;à te détendre.
             </p>
             <div className="hero-actions">
@@ -60,6 +60,28 @@ export default function Home() {
           <div className="center" style={{ marginTop: 32 }}>
             <Link href="/reserver" className="btn btn-primary">Choisir ma date</Link>
           </div>
+        </div>
+      </section>
+
+      <section className="section" id="formations">
+        <div className="container">
+          <p className="eyebrow">Formations</p>
+          <h2>Apprends avec moi</h2>
+          <div className="grid" style={{ marginTop: 16 }}>
+            {trainings.map((t) => (
+              <article key={t.name} className="card">
+                <h3>{t.name}</h3>
+                <span className="chip">{t.duration}</span>
+                <p className="muted small" style={{ marginTop: 10 }}>{t.description}</p>
+                <div className="price-row"><span className="price">{formatChf(t.price)}</span></div>
+              </article>
+            ))}
+          </div>
+          <p style={{ marginTop: 16 }}>
+            <a className="btn btn-ghost" href={`https://instagram.com/${business.instagram}`} target="_blank" rel="noopener noreferrer">
+              Réserver ma formation sur Instagram
+            </a>
+          </p>
         </div>
       </section>
 

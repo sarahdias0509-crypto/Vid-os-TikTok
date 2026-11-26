@@ -29,10 +29,10 @@ test("un lissage (4 h) ne peut pas commencer après 20:00 (fin de journée 24:00
   assert.ok(!servicesFittingAt(WED, toMinutes("21:00"), []).some((s) => s.id === "botox-spiruline"));
 });
 
-test("dernier créneau de la journée : 23:30, seules les prestations de 30 min tiennent", () => {
+test("dernier créneau de la journée : 23:30, seules les prestations de 30 min max tiennent", () => {
   const last = slotsForDay(WED, [], [], NOW).at(-1)!;
   assert.equal(last.start, "23:30");
-  assert.deepEqual(last.services.map((s) => s.id).sort(), ["coupe-fourche", "devis"]);
+  assert.deepEqual(last.services.map((s) => s.id).sort(), ["coupe-fourche", "depose-weft", "devis"]);
 });
 
 test("une réservation 10:00-13:00 bloque le créneau, avec 30 min de trajet avant et après", () => {
@@ -40,11 +40,11 @@ test("une réservation 10:00-13:00 bloque le créneau, avec 30 min de trajet ava
   const starts = slotsForDay(WED, busy, [], NOW).map((s) => s.start);
   // 09:00 : seules les prestations de 30 min tiennent (09:30 + 30 min de trajet = 10:00)
   const s0900 = slotsForDay(WED, busy, [], NOW).find((s) => s.start === "09:00")!;
-  assert.deepEqual(s0900.services.map((s) => s.id).sort(), ["coupe-fourche", "devis"]);
+  assert.deepEqual(s0900.services.map((s) => s.id).sort(), ["coupe-fourche", "depose-weft", "devis"]);
   assert.ok(!starts.includes("09:30"));
   for (const t of ["10:00", "11:00", "12:30", "13:00"]) assert.ok(!starts.includes(t), t);
   assert.ok(starts.includes("13:30"));
-  // à 13:30, la pose Weft (1 h 30) finit à 15:00 : OK
+  // à 13:30, la pose Weft avec mèches (1 h) finit à 14:30 : OK
   const s1330 = slotsForDay(WED, busy, [], NOW).find((s) => s.start === "13:30")!;
   assert.ok(s1330.services.some((s) => s.id === "weft-200g"));
 });
@@ -53,8 +53,9 @@ test("prestation longue refusée si elle chevauche un rendez-vous plus tard", ()
   const busy = [{ date: WED, startMin: toMinutes("14:00"), endMin: toMinutes("15:00") }];
   const at1100 = servicesFittingAt(WED, toMinutes("11:00"), busy).map((s) => s.id);
   assert.ok(!at1100.includes("lissage-indien")); // 11:00-15:00 chevauche 14:00
-  assert.ok(at1100.includes("weft-200g")); // 11:00-12:30 + 30 = 13:00 ≤ 14:00
-  assert.ok(!servicesFittingAt(WED, toMinutes("12:30"), busy).some((s) => s.id === "weft-200g")); // 12:30-14:00 + 30 > 14:00
+  assert.ok(at1100.includes("weft-200g")); // 11:00-12:00 + 30 = 12:30 ≤ 14:00
+  assert.ok(servicesFittingAt(WED, toMinutes("12:30"), busy).some((s) => s.id === "weft-200g")); // 12:30-13:30 + 30 = 14:00
+  assert.ok(!servicesFittingAt(WED, toMinutes("13:00"), busy).some((s) => s.id === "weft-200g")); // 13:00-14:00 + 30 > 14:00
 });
 
 test("fenêtre de 60 jours", () => {
@@ -79,6 +80,12 @@ test("grilles de prix : options et prix « dès » correspondent aux tarifs", as
   assert.equal(weft.variants!.find((v) => v.id === "70-ombre")!.price, 710);
   assert.equal(get("tape-ins-200g").variants!.find((v) => v.id === "55-couleur-foncee")!.price, 520);
   assert.deepEqual(get("lissage-ruby").variants!.map((v) => v.price), [220, 250, 280, 300]);
+  assert.deepEqual(get("lissage-indien").variants!.map((v) => v.price), [180, 200, 230, 250]);
+  assert.equal(get("botox-spiruline").durationMin, 210);
+  assert.deepEqual(get("pose-weft").variants!.map((v) => v.price), [100, 120]);
+  assert.deepEqual(get("depose-repose-weft").variants!.map((v) => v.price), [120, 150]);
+  assert.deepEqual(get("couleur-longueurs").variants!.map((v) => v.price), [60, 80, 100]);
+  for (const s of services) assert.equal(s.deposit, s.id.endsWith("-200g") ? 250 : 20, `acompte ${s.id}`);
   assert.equal(get("devis").priceFrom, undefined);
   for (const s of services) {
     assert.ok(s.deposit <= s.price, `acompte > prix pour ${s.id}`);
