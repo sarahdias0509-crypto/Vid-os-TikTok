@@ -297,7 +297,9 @@ const g = globalThis as unknown as { __hairbysdStore?: Store };
 
 export function db(): Store {
   if (!g.__hairbysdStore) {
-    g.__hairbysdStore = process.env.DATABASE_URL ? new PgStore(process.env.DATABASE_URL) : new FileStore();
+    // DATABASE_URL (n'importe quel Postgres) ou NETLIFY_DB_URL (Netlify Database, fourni automatiquement).
+    const url = process.env.DATABASE_URL || process.env.NETLIFY_DB_URL;
+    g.__hairbysdStore = url ? new PgStore(url) : new FileStore();
   }
   return g.__hairbysdStore;
 }

@@ -165,3 +165,5 @@ th { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; colo
 .variants { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 4px; }
 .variants li { display: flex; justify-content: space-between; gap: 10px; }
 .variants li span:last-child { font-weight: 600; white-space: nowrap; }
+
+.demo-banner { background: #9a5b12; color: #fff; text-align: center; font-size: 0.85rem; padding: 8px 16px; }

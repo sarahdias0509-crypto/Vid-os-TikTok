@@ -1,12 +1,17 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import { business } from "@/lib/config.ts";
+import { demoMode } from "@/lib/payments.ts";
 import "./globals.css";
 
-export const metadata: Metadata = {
-  title: `${business.name} — Extensions & lissages à domicile à Genève`,
-  description: "Extensions de cheveux Weft et bandes adhésives, lissages et soins botox capillaires à domicile à Genève. Réservation en ligne.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return {
+    title: `${business.name} — Extensions & lissages à domicile à Genève`,
+    description: "Extensions de cheveux Weft et Tape-ins, lissages et soins botox capillaires à domicile à Genève. Réservation en ligne.",
+    // Tant que les paiements sont simulés, le site n'est pas indexé par Google.
+    robots: demoMode() ? { index: false, follow: false } : undefined,
+  };
+}
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#faf6f1" };
 
@@ -22,6 +27,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body>
+        {demoMode() && (
+          <div className="demo-banner" role="status">Site en test : les paiements sont simulés et aucune réservation n&apos;est réelle.</div>
+        )}
         <header className="header">
           <div className="container">
             <Link href="/" className="logo">{business.name}</Link>
