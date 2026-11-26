@@ -65,6 +65,7 @@ export const categoryLabels: Record<ServiceCategory, string> = {
 
 // Tarifs et durées = site hairbysd.ch validé par Sarah (acomptes en CHF).
 // Acomptes : 250 CHF pour une pose avec mèches neuves, 20 CHF pour tout le reste.
+// Mèches vendues uniquement pour Weft & Medusa Weft (pas de Tape-ins avec mèches).
 export const services: Service[] = [
   // ── Lissages (4 h, prix selon la longueur) ──
   withVariants({ id: "lissage-indien", category: "lissages", name: "Lissage indien",
@@ -99,13 +100,6 @@ export const services: Service[] = [
     variants: extensionGrid({
       45: [480, 530, 550], 50: [510, 550, 580], 55: [550, 580, 610],
       60: [590, 620, 650], 65: [620, 650, 680], 70: [650, 680, 710],
-    }) }),
-  withVariants({ id: "tape-ins-200g", category: "extensions", name: "Extensions Tape-ins 200 g (pose incluse)",
-    description: "Bandes adhésives ultra fines et invisibles, 200 g de cheveux. Prix selon longueur et couleur. Boucles, wavy ou lissé offert.",
-    durationMin: 90, deposit: 250,
-    variants: extensionGrid({
-      45: [470, 500, 530], 50: [500, 550, 570], 55: [520, 580, 600],
-      60: [540, 600, 630], 65: [580, 630, 650], 70: [600, 650, 680],
     }) }),
   withVariants({ id: "pose-weft", category: "extensions", name: "Pose Weft / Medusa Weft (tes mèches)",
     description: "Pose de tes wefts sur rangs d'anneaux, sans colle et sans chaleur. Boucles, wavy ou lissé offert.",

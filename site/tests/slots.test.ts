@@ -78,7 +78,7 @@ test("grilles de prix : options et prix « dès » correspondent aux tarifs", as
   assert.equal(weft.price, 480);
   assert.equal(weft.variants!.find((v) => v.id === "65-couleur-claire")!.price, 650);
   assert.equal(weft.variants!.find((v) => v.id === "70-ombre")!.price, 710);
-  assert.equal(get("tape-ins-200g").variants!.find((v) => v.id === "55-couleur-foncee")!.price, 520);
+  assert.equal(services.find((s) => s.id === "tape-ins-200g"), undefined); // pas de Tape-ins avec mèches
   assert.deepEqual(get("lissage-ruby").variants!.map((v) => v.price), [220, 250, 280, 300]);
   assert.deepEqual(get("lissage-indien").variants!.map((v) => v.price), [180, 200, 230, 250]);
   assert.equal(get("botox-spiruline").durationMin, 210);
